@@ -1,0 +1,6 @@
+{
+  "name": "Recruiter Candidate Ranker",
+  "description": "An interactive recruiter dashboard that ranks and analyzes candidates based on custom alignment weightings, logistics fit, technical proficiency, and platform signals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
