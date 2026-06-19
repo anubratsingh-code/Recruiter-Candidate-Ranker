@@ -135,7 +135,7 @@ export default function App() {
       budgetLpa: preset.budgetLpa
     });
     setWeights(preset.weights);
-    setFilterParams(prev => ({
+    setFilterParams((prev: FilterParams) => ({
       ...prev,
       minExperience: preset.minYearsOfExperience
     }));
@@ -143,14 +143,14 @@ export default function App() {
 
   // --- COMPUTE STATISTICS FOR MATCH POOL ---
   const overallAverages = candidates.length > 0 
-    ? Math.round(candidates.reduce((acc, c) => acc + c.scoreBreakdown.overallScore, 0) / candidates.length)
+    ? Math.round(candidates.reduce((acc: number, c: ScoredCandidate) => acc + c.scoreBreakdown.overallScore, 0) / candidates.length)
     : 0;
 
-  const strongMatchesCount = candidates.filter(c => c.scoreBreakdown.overallScore >= 75).length;
-  const activeSeekersCount = candidates.filter(c => c.candidate.redrob_signals.open_to_work_flag).length;
+  const strongMatchesCount = candidates.filter((c: ScoredCandidate) => c.scoreBreakdown.overallScore >= 75).length;
+  const activeSeekersCount = candidates.filter((c: ScoredCandidate) => c.candidate.redrob_signals.open_to_work_flag).length;
 
   // --- FILTER SCORING CANDIDATES (FRONTEND HOVER FILTERS) ---
-  const filteredCandidates = candidates.filter(({ candidate }) => {
+  const filteredCandidates = candidates.filter(({ candidate }: ScoredCandidate) => {
     const signals = candidate.redrob_signals;
     
     // Keyword search match
@@ -159,7 +159,7 @@ export default function App() {
       const nameMatch = candidate.profile.anonymized_name.toLowerCase().includes(query);
       const headlineMatch = candidate.profile.headline.toLowerCase().includes(query);
       const companyMatch = candidate.profile.current_company.toLowerCase().includes(query);
-      const skillsMatch = candidate.skills.some(s => s.name.toLowerCase().includes(query));
+      const skillsMatch = candidate.skills.some((s: any) => s.name.toLowerCase().includes(query));
       if (!nameMatch && !headlineMatch && !companyMatch && !skillsMatch) {
         return false;
       }
